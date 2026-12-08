@@ -1,274 +1,770 @@
-# Groundwater Time-Series Forecasting Using AI
+
+# AI-Powered Groundwater Forecasting | Microsoft 4A
 
 **Industry Partner:** Microsoft  
 **Program:** Break Through Tech AI Studio | Fall 2026  
-**Project:** Microsoft 4A: Groundwater Level Prediction
+**Challenge:** Seven-Day Groundwater Level Forecasting
 
+**Best recorded result:** 0.6342 m test RMSE, a 26.77% reduction relative to persistence in a selected single-well experiment.
 
----
-
-### 👥 **Team Members**
-
-
-| Name             | GitHub Handle        | Contribution                                                             |
-|------------------|----------------------|--------------------------------------------------------------------------|
-| Ashton Shen      | @xxashtonshen        | Data exploration, visualization, overall project coordination            |
-| Sahara Smith     | @saharadoesdev       | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Aanya Bharti     | @aanyabharti101      | Time-series EDA, 30-/90-day rolling statistics, visualization, LSTM/XGBoost experiments, model evaluation |
-| Hafsa Akhter     | @hafsaakhter-creator | Model selection, hyperparameter tuning, model training and optimization  |
+[Latest Notebook (V2)](notebooks/Microsoft_4A_V2.ipynb) · [Results](#results-and-key-findings) · [Setup](#setup-and-installation)
 
 ---
 
-## 🎯 **Project Highlights**
+## Team Members
 
-Developed and compared LSTM and XGBoost models to forecast groundwater levels 7 days ahead as part of Microsoft's industry-sponsored challenge through Break Through Tech AI Studio.
-Improved XGBoost test RMSE from 2.4070 m to 0.7938 m in one experiment, demonstrating how different forecasting approaches can improve predictive performance.
-Identified groundwater trends, seasonality, and variability through temporal data analysis, generating insights that could support environmental monitoring and data-driven decision-making.
-Applied temporal feature engineering, chronological data splitting, and baseline model comparisons to evaluate forecasting reliability and address the challenges of real-world groundwater time-series data.
+| Name | GitHub Handle | Project Contributions |
+|---|---|---|
+| Ashton Shen | [@xxashtonshen](https://github.com/xxashtonshen) | Environmental feature selection, correlation analysis, feature integration, and visualization. |
+| Sahara Smith | [@saharadoesdev](https://github.com/saharadoesdev) | Exploratory data analysis, autocorrelation and lag analysis, temporal dependency analysis, and feature selection. |
+| Aanya Bharti | [@aanyabharti101](https://github.com/aanyabharti101) | Regional and temporal EDA, 30- and 90-day rolling statistics, LSTM and XGBoost implementation, persistence baseline, change-based forecasting, multi-well evaluation, results visualization, and project documentation. |
+| Hafsa Akhter | [@hafsaakhter-creator](https://github.com/hafsaakhter-creator) | Additional LSTM model development, training, hyperparameter tuning, and model performance optimization. |
+
+## Project Highlights
+
+- Developed and compared persistence, LSTM, and XGBoost approaches to forecast daily groundwater elevations seven days ahead.
+- Achieved a test RMSE of **0.6342 m** and MAE of **0.2730 m** with a feature-enhanced, change-based LSTM, corresponding to a **26.77% reduction in RMSE** relative to persistence in the selected single-well experiment.
+- Reduced XGBoost test RMSE from **2.4070 m to 0.7938 m** by reformulating the prediction target as groundwater-level changes.
+- Analyzed data from 53 Slovenian wells and selected environmental and trailing rolling features using training-period correlations and redundancy filtering.
+- Investigated forecasting robustness across three wells, 14-, 30-, and 90-day historical windows, and selected months in 2023.
 
 ---
 
-## 🧑‍💻 Setup and Installation
+## Table of Contents
 
-### Clone the Repository
+- [Setup and Installation](#setup-and-installation)
+- [Project Overview](#project-overview)
+- [Data Exploration](#data-exploration)
+- [Model Development](#model-development)
+- [Code Highlights](#code-highlights)
+- [Results and Key Findings](#results-and-key-findings)
+- [Discussion and Reflection](#discussion-and-reflection)
+- [Next Steps](#next-steps)
+- [License and Data Usage](#license-and-data-usage)
+- [References](#references)
+- [Acknowledgements](#acknowledgements)
+
+---
+
+## Setup and Installation
+
+### Repository Structure
+
+```text
+Microsoft-4A-groundwater-timeseries-prediction-using-AI/
+├── data/
+│   ├── .gitkeep
+│   ├── nld_regional_105_wells_2012_2022.csv
+│   ├── svn_regional_53_wells_daily_2019_2023.csv
+│   └── preprocessed_daily_dataset.csv
+├── notebooks/
+│   ├── Microsoft_4A_V1.ipynb
+│   └── Microsoft_4A_V2.ipynb
+├── .gitignore
+├── Challenge-Project-Overview.md
+├── Getting-Started-for-Fellows.md
+├── requirements.txt
+└── README.md
+```
+
+### Project Notebooks
+
+| Notebook | Description |
+|---|---|
+| [Microsoft_4A_V1.ipynb](notebooks/Microsoft_4A_V1.ipynb) | Earlier project version documenting the development process and initial forecasting experiments. |
+| [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb) | Latest working notebook containing preprocessing, temporal analysis, model training, multi-well evaluation, feature selection, and post-feature-integration results. |
+
+**Start with V2** for the most recent implementation and results. Both notebooks are retained to document the project's progression.
+
+### Option 1: Google Colab (Recommended)
+
+The latest notebook was developed using Google Colab and contains Colab-specific dataset paths.
+
+1. Open [Google Colab](https://colab.research.google.com/) and sign in.
+2. Select **File → Open notebook → GitHub** and enter the [project repository URL](https://github.com/Break-Through-Tech/Microsoft-4A-groundwater-timeseries-prediction-using-AI).
+3. Select `notebooks/Microsoft_4A_V2.ipynb`. Alternatively, download the notebook from GitHub and upload it directly to Colab.
+4. Connect to a Python runtime.
+5. Execute the notebook's repository-cloning cell. The expected repository directory is:
+
+   ```text
+   /content/Microsoft-4A-groundwater-timeseries-prediction-using-AI/
+   ```
+
+   If repository access is restricted or cloning fails, download an authorized copy of the repository and upload/extract it into `/content/`, preserving the repository directory name. If the repository already exists in the runtime, skip the cloning cell.
+
+6. Before executing the import cell, install any missing dependencies in a new code cell:
+
+   ```python
+   %pip install -r /content/Microsoft-4A-groundwater-timeseries-prediction-using-AI/requirements.txt statsmodels
+   ```
+
+7. Execute the notebook cells sequentially, skipping the cloning cell if it has already been completed.
+8. Review the generated plots, evaluation tables, and forecasting results. Model training time depends on the selected runtime and hardware.
+
+### Option 2: Local Jupyter Notebook
+
+#### Step 1: Install Prerequisites
+
+Ensure Git and a Python version compatible with TensorFlow are installed. Python 3.11 is a reasonable starting point.
+
+#### Step 2: Clone the Repository
 
 ```bash
 git clone https://github.com/Break-Through-Tech/Microsoft-4A-groundwater-timeseries-prediction-using-AI.git
 cd Microsoft-4A-groundwater-timeseries-prediction-using-AI
 ```
 
-### Create a Python Environment
+#### Step 3: Create a Virtual Environment
+
+For macOS or Linux:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-On Windows, activate the environment using:
+For Windows PowerShell:
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### Install Dependencies
+#### Step 4: Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt statsmodels notebook
 ```
 
-### Run the Notebook
+The `statsmodels` package supplements the existing requirements file because the notebook uses autocorrelation and partial autocorrelation plotting functions.
 
-Open the project notebook:
+#### Step 5: Launch Jupyter Notebook
 
-`notebooks/Microsoft_4A.ipynb`
+```bash
+python -m notebook
+```
 
-Execute the cells in order to reproduce the data exploration, forecasting experiments, and available evaluation results.
+Open:
 
-### Data
+```text
+notebooks/Microsoft_4A_V2.ipynb
+```
 
-The repository's `data/` directory contains regional GROW dataset subsets used in the project.
+Select the Python environment created above.
 
-Confirm that notebook data paths point to the appropriate files before executing the analysis.
+Before running the notebook:
+
+- Skip the Colab-specific `!git clone` cell.
+- Replace every hard-coded `/content/Microsoft-4A-groundwater-timeseries-prediction-using-AI` path with the absolute path to your local repository, including paths in the multi-well evaluation section.
+- Update the initial `monthly_filename` and `daily_filename` definitions to reference the corresponding files in `data/`.
+- Execute the cells sequentially to reproduce the exploratory analysis and forecasting experiments.
+
+Library versions are not pinned, so retraining results may vary across environments. Saved notebook outputs provide a reference for the reported experiments.
+
+Additional onboarding information is available in [Getting-Started-for-Fellows.md](Getting-Started-for-Fellows.md).
+
+### Tools and Libraries
+
+| Tool / Library | Purpose |
+|---|---|
+| Python | Primary programming language |
+| NumPy and Pandas | Numerical processing, data cleaning, time-series analysis, and feature engineering |
+| Matplotlib and Seaborn | Exploratory analysis and model evaluation visualizations |
+| Statsmodels | Autocorrelation and partial autocorrelation analysis |
+| Scikit-learn | Data scaling, multi-output regression, and evaluation metrics |
+| XGBoost | Gradient-boosted regression |
+| TensorFlow / Keras | LSTM neural network development and training |
+| Google Colab | Notebook development and execution |
+| GitHub | Collaborative development, version control, and documentation |
 
 ---
 
-## 🏗️ **Project Overview**
-Groundwater is an essential resource for drinking water, agriculture, and ecosystems. Predicting changes in groundwater levels is challenging because measurements vary over time and across geographic locations.
-Through Break Through Tech AI Studio, our team partnered with Microsoft to explore how machine learning can improve groundwater-level forecasting.
-Using the GROW groundwater dataset, we investigated time-series patterns and developed forecasting approaches to predict groundwater levels seven days into the future.
-Our project explores LSTM neural networks, XGBoost, and baseline forecasting methods, with an emphasis on exploratory data analysis, preprocessing, temporal feature engineering, and model evaluation.
-The broader goal is to understand how AI-based forecasting can support more informed groundwater monitoring and environmental decision-making.
+## Project Overview
+
+Groundwater is an essential natural resource supporting drinking water supplies, agriculture, industry, and ecosystems. Predicting groundwater-level fluctuations is challenging because measurements vary across time, geographic locations, and environmental conditions.
+
+Through Microsoft's Break Through Tech AI Studio challenge, our team investigated whether machine learning could improve seven-day groundwater elevation forecasts relative to a simple persistence baseline.
+
+Using regional subsets of the GROW groundwater dataset, we developed and evaluated Long Short-Term Memory (LSTM) neural networks and XGBoost regression models. The project progressed from groundwater-history-only models to change-based forecasting, environmental feature integration, and evaluation across multiple wells and temporal configurations.
+
+### Project Objective
+
+The primary objective is to develop and evaluate machine learning approaches capable of predicting groundwater elevations for the next seven days using historical groundwater measurements and available environmental information.
+
+| Component | Description |
+|---|---|
+| Input | Historical groundwater measurements, initially using a 30-day window, with selected environmental and rolling features in later experiments |
+| Output | Seven daily groundwater elevation predictions, expressed in meters above sea level |
+| Forecast Horizon | Seven days |
+| Baseline | Persistence forecasting |
+| Evaluation | Chronological validation and test sets, RMSE, MAE, and improvement relative to persistence |
+
+### Business and Industry Relevance
+
+This project demonstrates an application of artificial intelligence to environmental sustainability and water-resource monitoring, aligning with Microsoft's work on data-driven environmental solutions.
+
+More reliable short-term groundwater forecasts could help environmental researchers, water-resource managers, and other stakeholders:
+
+- Anticipate changes in groundwater conditions.
+- Identify unusual fluctuations that may require additional monitoring.
+- Support more informed water-resource planning.
+- Prioritize monitoring resources and further investigation.
+
+Our work represents an experimental forecasting prototype rather than a validated operational decision-support system.
+
+See the [original Microsoft challenge description](Challenge-Project-Overview.md) for additional context.
 
 ---
 
+## Data Exploration
 
+### Dataset Description
 
-## 📊 **Data Exploration**
+We used regional subsets of the [GROW groundwater dataset](https://zenodo.org/records/15149480), which contains groundwater time-series measurements, environmental variables, and well-level metadata.
 
-We use regional subsets of the GROW groundwater dataset, which contains time-series observations of groundwater depth and elevation.
+Each observation is associated with a groundwater well and a timestamp.
 
-Source: https://zenodo.org/records/15149480
+| Dataset | Number of Wells | Time Period | Frequency | Original Dimensions |
+|---|---:|---|---|---:|
+| Netherlands regional subset | 105 | 2012–2022 | Monthly | 13,860 rows × 64 columns |
+| Slovenia regional subset | 53 | 2019–2023 | Daily | 96,778 rows × 65 columns |
 
-Data files in this repository include:
-- `nld_regional_105_wells_2012_2022.csv`
-- `svn_regional_53_wells_daily_2019_2023.csv`
-- `preprocessed_daily_dataset.csv`
+The Slovenian daily dataset served as the primary dataset for seven-day forecasting because its temporal resolution supports daily prediction targets.
+
+### Repository Data Files
+
+| File | Description |
+|---|---|
+| `nld_regional_105_wells_2012_2022.csv` | Monthly groundwater observations and environmental information from 105 wells in the Netherlands. |
+| `svn_regional_53_wells_daily_2019_2023.csv` | Daily groundwater observations and environmental information from 53 wells in Slovenia. |
+| `preprocessed_daily_dataset.csv` | Prepared daily dataset used for further analysis and feature development. |
+
+### Key Variables
+
+- `GROW_ID`: Unique groundwater well identifier.
+- `date`: Timestamp associated with each observation.
+- `groundwater_water_level_elevation_m_asl`: Groundwater elevation in meters above sea level and the primary prediction target.
+- Precipitation and potential evapotranspiration.
+- Temperature and vegetation indices.
+- Land-use characteristics, soil properties, and groundwater withdrawal information.
+
+### Data Cleaning and Preprocessing
+
+Our preprocessing workflow included the following steps:
+
+- Inspected missing values, data types, unique values, and feature distributions.
+- Removed entirely missing, constant, and redundant columns.
+- Converted dates to datetime format and sorted observations by well and date.
+- Applied within-well linear interpolation to internal gaps in NDVI and groundwater elevation during exploratory preprocessing. The notebook reports 1,114 missing NDVI values and five missing groundwater values before interpolation.
+- Forward-filled selected land-use and withdrawal variables within wells.
+- Represented unknown soil texture as a separate category and one-hot encoded selected soil-texture features.
+- Removed dataset-wide groundwater summary statistics and other flags that could introduce information leakage.
+- Reloaded original groundwater observations for initial forecasting experiments rather than training on interpolated target values, excluding windows containing missing groundwater readings.
+- Constructed trailing rolling features and chronological forecasting windows.
+- Fitted model scalers using training observations only and restricted feature-selection calculations to the training period.
+
+Retrospective interpolation and environmental feature availability require additional auditing before operational deployment because interpolation may use later observations, and some environmental inputs may not be available in real time.
 
 ### Exploratory Data Analysis
 
-Our exploratory analysis investigated groundwater-level behavior across time and geographic regions.
+Our exploratory data analysis focused on understanding groundwater behavior, temporal dependencies, missingness, regional differences, and potential environmental predictors.
 
-Methods included:
-- Visualizing groundwater levels over time
-- Calculating 30-day and 90-day rolling means
-- Examining rolling standard deviations
-- Comparing temporal patterns between groundwater wells
-- Investigating trends, seasonality, and variability
+#### Figure 1: Regional Dataset Coverage
 
-These analyses helped us understand the structure of the data and prepare for forecasting experiments.
+```mermaid
+pie showData
+    title Wells represented in the regional datasets
+    "Netherlands - Monthly" : 105
+    "Slovenia - Daily" : 53
+```
 
-### Visualizations
-- Exploratory plots and model visualizations are available in our [project notebook](notebooks/Microsoft_4A.ipynb)
+**Interpretation:** Although the Netherlands subset contains more groundwater wells, its monthly sampling frequency does not directly support daily seven-day forecasting. The Slovenian subset provides the daily observations used in our forecasting experiments.
+
+These counts represent the regional source datasets rather than the number of wells used for model evaluation.
+
+#### Figure 2: Missing Observations in Selected Daily Variables
+
+```mermaid
+pie showData
+    title Missing entries before interpolation in selected variables
+    "NDVI" : 1114
+    "Groundwater elevation" : 5
+```
+
+**Interpretation:** NDVI accounts for nearly all missing entries among these two variables. This highlights the importance of addressing environmental feature availability even when groundwater target measurements are nearly complete.
+
+The chart compares missing observations in these two variables only, rather than missingness across the entire dataset.
+
+### Temporal Trends and Rolling Statistics
+
+Three representative wells were selected based on observation availability:
+
+- `GROW-18108201772`
+- `GROW-18108286252`
+- `GROW-18108328402`
+
+#### Groundwater Levels Across Wells
+
+The temporal-trend plots in [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb) visualize groundwater elevation over time across the three selected wells.
+
+**Key insight:** Daily groundwater elevations fluctuate across wells, with differences in magnitude and temporal behavior. A noticeable increase during 2023 motivated careful chronological evaluation and examination of model performance beyond the initial well.
+
+The observed patterns also suggest that forecasting models trained on earlier groundwater conditions may struggle when later observations exhibit different distributions. The raw plots alone do not establish consistent seasonality.
+
+#### Trailing Rolling Statistics
+
+We examined 30-day and 90-day rolling statistics to characterize groundwater behavior at different temporal scales.
+
+- Rolling means smooth short-term fluctuations and reveal longer-term trends.
+- Rolling standard deviations characterize changes in variability.
+- Rolling minimums and maximums describe recent groundwater ranges.
+- Rolling slopes capture the direction and magnitude of recent changes.
+
+**Key insight:** Different historical windows capture different aspects of groundwater behavior. These observations motivated the feature-engineering experiments and subsequent evaluation of 14-, 30-, and 90-day forecasting input windows.
+
+The original rolling-statistics visualizations are available in the **Temporal Trends** section of [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb).
+
+### Additional EDA Insights
+
+- Autocorrelation (ACF) and partial autocorrelation (PACF) analysis were used to investigate temporal dependencies and potentially informative historical lags.
+- Monthly comparisons were used to explore possible seasonal differences in groundwater behavior and forecasting difficulty.
+- Environmental correlation analysis identified precipitation, potential evapotranspiration, and vegetation indices as candidate predictors alongside trailing groundwater statistics.
+- Differences across wells motivated location-specific evaluation rather than relying exclusively on a single-well experiment.
+
+Additional plots and exploratory results are available in the **Temporal Trends**, **Autocorrelation Plots**, and **Feature Selection** sections of [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb).
+
 ---
 
+## Model Development
 
+### Forecasting Pipeline
 
+```mermaid
+flowchart TD
+    A["Groundwater History and Environmental Observations"]
+    B["Data Cleaning and Preprocessing"]
+    C["Temporal Feature Engineering"]
+    D["Historical Windows and Seven-Day Targets"]
+    E["Chronological Training, Validation, and Test Splits"]
+    F["Persistence Baseline"]
+    G["XGBoost"]
+    H["LSTM"]
+    I["Seven-Day Groundwater Forecast"]
+    J["RMSE, MAE, and Baseline Comparison"]
 
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    E --> G
+    E --> H
+    F --> I
+    G --> I
+    H --> I
+    I --> J
+```
 
-## 🧠 Model Development
+### Model Selection and Justification
 
-We developed and evaluated multiple forecasting approaches to investigate how effectively machine learning can predict groundwater levels **7 days ahead**. 
-Our initial experiments focused on a single groundwater well, establishing a foundation for future evaluations across additional wells and environmental conditions.
+We selected three forecasting approaches to compare simple statistical assumptions, nonlinear regression, and sequence-based neural networks.
 
-### Forecasting Models
+#### Persistence Baseline
 
-**LSTM (Long Short-Term Memory)**
+The persistence baseline assumes that the most recently observed groundwater elevation remains unchanged throughout the next seven days.
 
-We implemented an LSTM neural network to capture temporal dependencies in groundwater observations. The model uses **30 days of historical measurements** to predict groundwater levels for the following seven days.
+For a forecast origin at time `t`:
 
-The architecture includes:
-- An LSTM layer with 32 units
-- A dense layer with 16 units and ReLU activation
-- An output layer producing seven daily predictions
+```text
+Prediction(t + h) = Groundwater(t), for h = 1, ..., 7
+```
 
-**XGBoost**
+Persistence is an important reference because groundwater levels can exhibit strong temporal dependence and relatively gradual changes. More complex models should demonstrate measurable improvements over this baseline to justify their additional complexity.
 
-We implemented XGBoost, a gradient-boosted decision tree algorithm, as an alternative forecasting method. Using the previous 30 groundwater observations as input features, separate regressors predict each of the next seven days.
+#### XGBoost
 
-We also investigated **predicting changes in groundwater levels rather than absolute elevations**, exploring whether an alternative target formulation could improve accuracy.
+XGBoost is a gradient-boosted decision tree algorithm capable of capturing nonlinear relationships between predictors and groundwater elevations.
 
-**Persistence Baseline**
+Historical groundwater observations are flattened into feature vectors, and a `MultiOutputRegressor` trains one XGBoost regressor for each of the seven forecast days.
 
-We established a persistence baseline that assumes the most recently observed groundwater level remains unchanged throughout the next seven days. 
-This provides a reference for determining whether more complex models deliver meaningful improvements.
+XGBoost was selected because of its ability to model nonlinear relationships, incorporate engineered features, and provide feature-importance information.
+
+#### Long Short-Term Memory (LSTM)
+
+LSTM neural networks are designed to learn dependencies within sequential data.
+
+The initial architecture uses:
+
+- An LSTM layer containing 32 units.
+- A dense layer containing 16 units with ReLU activation.
+- An output layer producing seven daily predictions.
+
+LSTM was selected to investigate whether recurrent neural networks could learn useful temporal relationships directly from historical groundwater sequences.
+
+### Prediction Target Formulation
+
+We investigated two prediction strategies.
+
+#### Absolute-Elevation Forecasting
+
+The initial models directly predict future groundwater elevations.
+
+#### Change-Based Forecasting
+
+The change-based models instead predict the difference between future groundwater elevations and the latest observed elevation.
+
+```text
+Target Change(t + h) = Groundwater(t + h) - Groundwater(t)
+
+Predicted Groundwater(t + h) =
+    Groundwater(t) + Predicted Change(t + h)
+```
+
+This formulation allows the model to focus on relative groundwater changes rather than absolute elevation levels, which may shift over time.
+
+The change-based approach was particularly valuable when evaluating forecasts during periods with groundwater elevations different from those observed during training.
 
 ### Feature Engineering and Selection
 
-- Applied a **30-day sliding window** to create training examples with seven-day prediction targets.
-- Analyzed temporal trends, potential seasonal patterns, and groundwater variability through exploratory analysis and rolling statistics.
-- Examined **XGBoost feature importance** to identify which historical observations contributed most to predictions.
-- Initially focused on groundwater-level history as the primary input, providing a baseline for future experiments with additional environmental features.
+The initial forecasting models used groundwater history as their primary input. Later experiments incorporated environmental observations and engineered temporal features.
 
-### Training Setup and Hyperparameters
+Feature engineering included:
 
-We divided forecasting examples chronologically into approximately **70% training, 15% validation, and 15% testing**, with gaps between splits to prevent overlapping forecast targets.
+- Historical groundwater observations.
+- 7-, 30-, and 90-day rolling means and standard deviations.
+- 30- and 90-day rolling minimums and maximums.
+- Trailing groundwater slopes.
+- Deviations from rolling groundwater statistics.
+- Lagged environmental observations.
 
-For the LSTM, groundwater measurements were standardized using training-set statistics to prevent information leakage.
+The feature-selection pipeline evaluated within-well Pearson correlations with the change-based target, examined environmental lags, summarized absolute correlations across wells, and removed redundant predictors using a correlation threshold of 0.9.
+
+Feature selection was restricted to training-period data to reduce information leakage risks.
+
+### Final Selected Features
+
+The shared feature-selection process identified ten predictors for subsequent feature-integration experiments.
+
+| Selected Feature | Lag (Days) |
+|---|---:|
+| Deviation from 7-day rolling mean | 0 |
+| Deviation from 30-day rolling mean | 0 |
+| Deviation from 30-day rolling maximum | 0 |
+| MSWEP precipitation | 0 |
+| ERA5 potential evapotranspiration | 0 |
+| Deviation from 30-day rolling minimum | 0 |
+| NDVI | 0 |
+| 7-day rolling standard deviation | 0 |
+| 30-day rolling slope | 0 |
+| Low-vegetation leaf area index (LAI) | 90 |
+
+For feature-enhanced XGBoost, selected features were appended to flattened historical groundwater inputs.
+
+For feature-enhanced LSTM, selected features were concatenated with the LSTM representation of the historical groundwater sequence before the dense layers.
+
+Although feature selection incorporated information across wells, the reported post-feature-integration model comparison was conducted on the selected single well.
+
+### Training Configuration
+
+The initial forecasting windows contained 30 historical days followed by seven prediction days.
+
+Forecasting examples were split chronologically into approximately:
+
+| Dataset Split | Proportion |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
+
+Gaps were maintained between splits to prevent overlapping forecast targets. Model scalers were fitted on training data only.
+
+The later feature-enhanced comparisons preserved the original forecasting windows and core model hyperparameters for comparability.
+
+### Model Hyperparameters
 
 | Parameter | LSTM | XGBoost |
 |---|---|---|
-| Input window | 30 days | 30 days |
+| Historical input window | 30 days | 30 days |
 | Forecast horizon | 7 days | 7 days |
-| Architecture / configuration | 32 LSTM units, 16-unit dense layer | 200 trees, maximum depth 3 |
-| Learning settings | Adam optimizer, MSE loss | Learning rate: 0.05 |
-| Additional settings | Batch size: 32, up to 40 epochs | Subsample: 0.9, column sample: 0.9 |
-| Training control | Early stopping (patience: 6) | Fixed initial configuration |
+| Architecture | LSTM(32) → Dense(16, ReLU) → Dense(7) | Seven regressors, 200 trees each |
+| Optimization | Adam optimizer | Gradient boosting |
+| Loss / objective | Mean squared error | Squared-error objective |
+| Learning rate | Adam configuration | 0.05 |
+| Batch size | 32 | Not applicable |
+| Maximum epochs | 40 | Not applicable |
+| Early stopping | Patience of 6 | Not applicable |
+| Maximum tree depth | Not applicable | 3 |
+| Row subsampling | Not applicable | 0.9 |
+| Column subsampling | Not applicable | 0.9 |
+| Random seed | 42 | 42 |
 
-These configurations represent our initial experiments rather than the results of an exhaustive hyperparameter search.
+These configurations represent the project's experimental settings rather than the results of an exhaustive hyperparameter search.
 
-### Model Evaluation
+### Evaluation Metrics
 
-We assessed forecasting accuracy using:
+We evaluated forecasting performance using the following metrics:
 
-- **Root Mean Squared Error (RMSE):** Measures the magnitude of prediction errors, penalizing larger errors more strongly.
-- **Mean Absolute Error (MAE):** Measures the average absolute difference between predicted and observed groundwater levels.
+**Root Mean Squared Error (RMSE)**
 
-Additional evaluation included:
-- Comparing LSTM and XGBoost against the persistence baseline.
-- Examining prediction errors across each of the seven forecast days.
-- Visualizing **actual versus predicted groundwater levels**.
-- Monitoring LSTM training and validation loss.
-- Analyzing XGBoost feature importance and alternative prediction targets.
+Measures the magnitude of forecasting errors while penalizing larger deviations more heavily.
 
-These experiments helped identify promising forecasting approaches and areas for further improvement.
+**Mean Absolute Error (MAE)**
 
+Measures the average absolute difference between predicted and observed groundwater elevations.
 
+Both RMSE and MAE are expressed in meters. Lower values indicate better forecasting performance.
 
+**Skill Relative to Persistence**
+
+```text
+Skill = 1 - (RMSE_model / RMSE_persistence)
+```
+
+- Positive skill indicates improvement over persistence.
+- Zero skill indicates performance equivalent to persistence.
+- Negative skill indicates worse performance than persistence.
+
+For presentation purposes, skill values are expressed as percentages.
+
+Additional evaluation included actual-versus-predicted groundwater plots, training and validation loss, historical-window comparisons, and XGBoost feature importance.
 
 ---
 
-## 📈 **Results & Key Findings**
+## Code Highlights
 
-**You might consider describing the following (as applicable):**
+### Key Repository Files
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
-
-**Potential visualizations to include:**
-
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
-
-
-### XGBoost Experiment
-
-| Prediction Approach | Test RMSE |
+| File / Directory | Description |
 |---|---|
+| [Microsoft_4A_V1.ipynb](notebooks/Microsoft_4A_V1.ipynb) | Earlier implementation and experimental development. |
+| [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb) | Latest preprocessing, exploratory analysis, forecasting, feature integration, and evaluation workflow. |
+| [data/](data/) | Original regional datasets and prepared daily dataset. |
+| [requirements.txt](requirements.txt) | Core Python dependencies, supplemented by `statsmodels` during installation. |
+| [Challenge-Project-Overview.md](Challenge-Project-Overview.md) | Original Microsoft challenge objectives and project context. |
+| [Getting-Started-for-Fellows.md](Getting-Started-for-Fellows.md) | Initial project onboarding and collaboration guidance. |
+
+### Key Functions
+
+The following functions in V2 support the preprocessing, feature-engineering, forecasting, and evaluation workflows.
+
+| Function | Description |
+|---|---|
+| `missing_summary(df)` | Summarizes missingness and characteristics of incomplete variables. |
+| `plot_interp(...)` | Visualizes original and interpolated values around missing observations. |
+| `rolling_slope(s, w)` | Calculates a least-squares slope over a trailing historical window. |
+| `build_rolling_features(s)` | Constructs trailing groundwater statistics for feature analysis. |
+| `make_windows(series)` | Generates historical and future sequences for multi-well forecasting. |
+| `scores(...)` | Computes forecasting error metrics for observed and predicted groundwater elevations. |
+| `build_exog(well_id, origins, feature_list)` | Aligns selected lagged features with forecast origins. |
+| `make_xgb_feat()` | Creates the multi-output XGBoost configuration used in feature-integration experiments. |
+
+The notebook-based organization allows readers to follow the complete experimental workflow, inspect intermediate results, and review the progression from initial models to feature-enhanced forecasting.
+
+---
+
+## Results and Key Findings
+
+### Single-Well Model Comparison
+
+The following recorded results are from the **Model Evaluation Part 2** section of V2 for well `GROW-18108201772`.
+
+These results represent a selected single-well experiment and should not be interpreted as aggregate performance across all groundwater wells.
+
+| Model | Validation RMSE (m) | Test RMSE (m) | Test MAE (m) | Test Skill vs. Persistence |
+|---|---:|---:|---:|---:|
+| Persistence | 0.3190 | 0.8661 | 0.4239 | 0.00% |
+| XGBoost | 0.9197 | 2.4070 | 1.5440 | −177.90% |
+| XGBoost + Features | 0.8435 | 2.4812 | 1.5961 | −186.47% |
+| XGBoost (Change) | 0.3682 | 0.7938 | 0.3635 | +8.35% |
+| XGBoost (Change) + Features | 0.1882 | 0.7208 | 0.3139 | +16.78% |
+| LSTM | 0.5227 | 1.4219 | 0.8670 | −64.16% |
+| LSTM + Features | 0.5313 | 2.0744 | 1.3855 | −139.50% |
+| LSTM (Change) | 0.3166 | 0.8712 | 0.4148 | −0.59% |
+| **LSTM (Change) + Features** | **0.1527** | **0.6342** | **0.2730** | **+26.77%** |
+
+### Best-Performing Model
+
+The feature-enhanced, change-based LSTM achieved the lowest validation and test RMSE among the recorded configurations.
+
+| Performance Indicator | Result |
+|---|---:|
+| Persistence Test RMSE | 0.8661 m |
+| Best Model Test RMSE | **0.6342 m** |
+| Best Model Test MAE | **0.2730 m** |
+| RMSE Reduction Relative to Persistence | **26.77%** |
+
+The 26.77% improvement represents a relative reduction in RMSE compared with persistence. It does not represent the percentage of predictions falling within a specified ground-truth tolerance.
+
+### Impact of Change-Based Forecasting
+
+| XGBoost Prediction Approach | Test RMSE |
+|---|---:|
 | Absolute groundwater elevation | 2.4070 m |
 | Groundwater-level changes | 0.7938 m |
+| Groundwater-level changes + selected features | **0.7208 m** |
 
-Predicting changes in groundwater levels reduced test RMSE in this experiment.
+Reformulating the prediction target substantially improved XGBoost performance.
 
+Feature integration further reduced the errors of both change-based model families. However, adding features to direct absolute-elevation models worsened their test RMSE, suggesting that feature integration and target formulation should be evaluated together.
 
-### Key Findings
-- Groundwater observations exhibit temporal trends and varying levels of short-term variability.
-- Rolling statistics help visualize changes in groundwater behavior.
-- Forecasting performance can depend strongly on how the prediction target is formulated.
-- Comparing LSTM, XGBoost, and persistence approaches provides a basis for evaluating different forecasting strategies.
+### Multi-Well Evaluation
 
-### Model Visualizations
-The project notebook includes model evaluation and visualization work, including prediction comparisons and training diagnostics.
+History-only experiments were repeated across three selected groundwater wells using a fixed 30-day historical window and seven-day forecast horizon.
 
-See [Microsoft_4A.ipynb](notebooks/Microsoft_4A.ipynb).
+| Well | Persistence RMSE (m) | Direct XGBoost RMSE (m) | Change-Based XGBoost RMSE (m) |
+|---|---:|---:|---:|
+| GROW-18108201772 | 0.8661 | 2.4070 | **0.7938** |
+| GROW-18108286252 | **0.3831** | 0.5689 | 0.3921 |
+| GROW-18108328402 | **0.9089** | 1.0545 | 0.9527 |
 
+**Key finding:** Change-based XGBoost improved upon direct XGBoost across all three wells but outperformed persistence on only one.
 
+These results demonstrate the importance of location-specific evaluation and the limitations of generalizing from the strongest single-well experiment.
+
+### Historical Window Sensitivity
+
+We evaluated whether using different amounts of historical groundwater information influenced forecasting performance.
+
+| Historical Window | Mean Validation RMSE (m), Change-Based XGBoost |
+|---|---:|
+| 14 days | 0.433 |
+| 30 days | 0.459 |
+| 90 days | **0.430** |
+
+The 90-day historical window achieved the lowest mean validation RMSE across the three selected wells, followed closely by the 14-day window.
+
+These findings suggest that longer historical sequences do not necessarily produce consistently better forecasts and that window length should be evaluated empirically.
+
+### Forecasting Across Selected Months
+
+Using a fixed 30-day historical window, we compared persistence and change-based XGBoost during March, August, and November 2023.
+
+Both approaches exhibited:
+
+- Their lowest mean RMSE in March.
+- Their highest mean RMSE in August.
+
+Change-based XGBoost achieved lower mean RMSE than persistence during all three selected months.
+
+This analysis suggests that forecasting difficulty can vary across time periods. However, because the comparison covers selected months from a single year, it does not establish recurring seasonal effects.
+
+### Model Evaluation Visualizations
+
+Additional experimental visualizations are available in [Microsoft_4A_V2.ipynb](notebooks/Microsoft_4A_V2.ipynb), including:
+
+- Actual-versus-predicted groundwater elevation plots.
+- LSTM training and validation loss.
+- XGBoost feature-importance plots.
+- Model performance comparisons.
+- Multi-well forecasting evaluations.
+- Historical-window sensitivity analysis.
+- Post-feature-integration results.
+
+### Summary of Key Findings
+
+- Persistence was a competitive baseline and outperformed the original absolute-elevation models.
+- Predicting groundwater-level changes substantially improved XGBoost forecasting performance.
+- Environmental and temporal feature integration was most effective when combined with change-based forecasting.
+- The feature-enhanced, change-based LSTM achieved the strongest recorded single-well results.
+- Forecasting performance varied across wells, historical windows, and selected time periods, emphasizing the importance of evaluating model robustness.
 
 ---
 
-## 🚀 Next Steps
+## Discussion and Reflection
 
-Our initial experiments highlight both the potential of machine learning for groundwater forecasting and several opportunities to improve model accuracy, generalization, and reliability.
+### What Worked Well
 
-### Current Limitations
+Establishing persistence as a competitive baseline provided a meaningful reference for evaluating more complex forecasting models.
 
-- **Limited geographic coverage:** Initial forecasting experiments focused on one groundwater well. Performance may vary across other wells, regions, and environmental conditions.
-- **Limited input features:** Current forecasting models primarily rely on historical groundwater levels without fully incorporating additional environmental variables.
-- **Missing observations:** Forecasting windows containing missing groundwater measurements were excluded, reducing the available training data.
-- **Model generalization:** Models have been evaluated using chronological splits from one well; additional testing is needed to assess performance across independent locations and time periods.
-- **Baseline performance:** The persistence baseline outperformed the original LSTM and XGBoost models on the initial test comparison, highlighting the importance of evaluating complex approaches against simpler alternatives.
+Reformulating the forecasting problem to predict relative groundwater changes rather than absolute elevations substantially improved XGBoost performance. Combining change-based forecasting with selected environmental and rolling features produced the strongest single-well configuration.
 
-### Planned Improvements
+Exploratory data analysis and feature engineering were important in identifying temporal patterns, potential environmental predictors, and historical dependencies.
 
-- **Expand to multiple wells:** Evaluate forecasting performance across different groundwater locations to investigate geographic generalization.
-- **Incorporate environmental features:** Explore vegetation indicators such as NDVI and other available environmental variables to determine whether they improve predictions.
-- **Optimize model configurations:** Experiment with LSTM architectures, XGBoost hyperparameters, and alternative forecasting techniques.
-- **Improve preprocessing:** Investigate missing-data strategies while minimizing the risk of information leakage.
-- **Strengthen evaluation:** Compare RMSE and MAE across different wells, forecast horizons, and time periods to better understand model reliability.
+Chronological data splitting, training-only scaling, and training-period feature selection also reduced several common information leakage risks associated with time-series forecasting.
 
-### Future Research Directions
+### What Did Not Work and Why
 
-With additional time and resources, we would explore **multivariate forecasting models** that combine groundwater history with environmental predictors,
-assess approaches that generalize across multiple wells, and investigate longer forecast horizons.
-We also aim to evaluate our predictions against **Microsoft's challenge goal of achieving predictions within 30% of ground truth**, with a stretch goal of 20%.
-Ultimately, these improvements could contribute to a more reliable and transferable AI-based forecasting framework for groundwater monitoring and environmental decision-making.
+The initial absolute-elevation LSTM and XGBoost models underperformed the persistence baseline. Adding environmental and temporal features did not improve the test performance of these direct forecasting configurations.
 
+One possible explanation is temporal distribution shift. Models trained on earlier groundwater conditions may struggle when later groundwater elevations differ substantially from those observed during training.
+
+Persistence also remained stronger than change-based XGBoost on two of the three evaluated wells.
+
+These results demonstrate that increased model complexity does not automatically lead to improved forecasting performance. Model formulation, temporal behavior, and feature relevance must be considered together.
+
+### Project Limitations
+
+- **Geographic generalization:** The strongest feature-enhanced model was evaluated on one well, while history-only multi-well experiments covered three wells. These experiments do not establish generalization to unseen locations.
+- **Temporal distribution shift:** Changes in groundwater conditions over time may reduce forecasting reliability.
+- **Missing observations:** Excluding incomplete forecasting windows reduces the amount of available training data.
+- **Potential preprocessing leakage:** Retrospective interpolation may use later observations and should be audited for real-time forecasting.
+- **Environmental feature availability:** Some environmental observations may not be obtainable at the time forecasts are generated.
+- **Limited seasonal evaluation:** Selected-month comparisons from a single year are insufficient to establish recurring seasonal patterns.
+- **Operational readiness:** The notebook provides an experimental forecasting workflow rather than a production-ready system.
+
+### Lessons Learned
+
+This project demonstrated that effective machine learning requires more than selecting a sophisticated algorithm.
+
+Target formulation, feature quality, temporal validation, geographic variability, and meaningful baseline comparisons can be equally important to model architecture.
+
+Our iterative approach helped us identify unsuccessful configurations, investigate potential causes, and improve forecasting performance through more appropriate target formulations and feature integration.
+
+Reporting both successful and unsuccessful experiments provides a more reliable understanding of model behavior and supports more responsible future development.
 
 ---
 
-## 📝 **License**
+## Next Steps
 
-A project license has not yet been finalized. Reuse and redistribution permissions should be confirmed with the Challenge Advisor before a license is added.
+Future development could focus on improving forecasting accuracy, reliability, geographic generalization, and practical usability.
 
-## 📄 References
+- **Expand multi-well evaluation:** Evaluate feature-enhanced models across additional wells and geographic regions, including held-out wells and later time periods.
+- **Improve preprocessing:** Audit missing-data handling and investigate causal preprocessing strategies that avoid incorporating unavailable future observations.
+- **Verify environmental feature availability:** Ensure that environmental predictors are obtainable at the forecast origin in practical applications.
+- **Optimize model configurations:** Explore alternative LSTM architectures, XGBoost configurations, shared multi-well models, and validation-based hyperparameter optimization.
+- **Extend temporal analysis:** Investigate historical-window sensitivity and seasonal differences across additional years and hydrological conditions.
+- **Quantify forecasting uncertainty:** Develop prediction intervals and assess forecast reliability under different groundwater conditions.
+- **Evaluate operational success criteria:** Assess predictions against Microsoft's challenge objective using an explicitly defined ground-truth tolerance metric, including the 30% tolerance and 20% stretch goal, rather than equating RMSE reductions with tolerance-based accuracy.
+- **Further develop interactive forecasting tools:** Improve the usability of forecasting outputs for environmental researchers and water-resource stakeholders.
 
-- [GROW Dataset](https://zenodo.org/records/15149480)
-- [Groundwater Dataset Research Paper](https://www.nature.com/articles/s41597-026-06966-1)
-- [LSTM Background Reading](https://arxiv.org/pdf/1909.09586)
+Ultimately, these improvements could contribute to a more reliable, transferable, and practical AI-based groundwater forecasting framework.
 
-## 🙏 Acknowledgements
+---
+
+## License and Data Usage
+
+This project was developed for the Fall 2026 Break Through Tech AI Studio challenge with Microsoft.
+
+No open-source software license has been established for this repository. Reuse, redistribution, and external publication permissions should be confirmed with the Challenge Advisor or repository maintainers before external use.
+
+The source dataset remains subject to the licensing and attribution terms provided in the [GROW dataset's Zenodo record](https://zenodo.org/records/15149480) and associated source metadata.
+
+Dataset permissions do not automatically extend to the software developed in this repository.
+
+---
+
+## References
+
+- [GROW Groundwater Dataset](https://zenodo.org/records/15149480)
+- [GROW Dataset Research Paper](https://www.nature.com/articles/s41597-026-06966-1)
+- [Microsoft Challenge Project Overview](Challenge-Project-Overview.md)
+- [TensorFlow Documentation](https://www.tensorflow.org/)
+- [XGBoost Documentation](https://xgboost.readthedocs.io/)
+- [Scikit-learn Documentation](https://scikit-learn.org/)
+- [Statsmodels Documentation](https://www.statsmodels.org/)
+
+---
+
+## Acknowledgements
 
 We thank Microsoft and Break Through Tech AI Studio for providing the opportunity to work on this industry-sponsored groundwater forecasting challenge.
 
-Special thanks to our Microsoft Challenge Advisor, Aarti Dwivedi, and Break Through Tech AI Coach, Alexandra Ladyzhensky, for their guidance and support.
+Special thanks to our Microsoft Challenge Advisor, **Aarti Dwivedi**, and Break Through Tech AI Coach, **Alexandra Ladyzhensky**, for their guidance, feedback, and support throughout the project.
+
+---
+
+**Microsoft 4A | Break Through Tech AI Studio | Fall 2026**
+
 
 
