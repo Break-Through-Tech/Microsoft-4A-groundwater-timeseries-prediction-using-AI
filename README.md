@@ -591,7 +591,7 @@ The feature-enhanced, change-based LSTM achieved the lowest validation and test 
 
 The 26.77% improvement represents a relative reduction in RMSE compared with persistence. It does not represent the percentage of predictions falling within a specified ground-truth tolerance.
 
-### Impact of Change-Based Forecasting
+### Impact of Change-Based + Feature Integrated Forecasting
 
 | XGBoost Prediction Approach | Test RMSE |
 |---|---:|
@@ -602,6 +602,27 @@ The 26.77% improvement represents a relative reduction in RMSE compared with per
 Reformulating the prediction target substantially improved XGBoost performance.
 
 Feature integration further reduced the errors of both change-based model families. However, adding features to direct absolute-elevation models worsened their test RMSE, suggesting that feature integration and target formulation should be evaluated together.
+
+
+### Impact of Feature Integration
+
+The final experiments evaluated whether environmental variables and engineered groundwater features improved forecasting performance.
+
+| Change-Based Model | Without Features | With Features |
+|---|---:|---:|
+| XGBoost | 0.7938 m | **0.7208 m** |
+| LSTM | 0.8712 m | **0.6342 m** |
+
+*All values represent test RMSE for the original single-well experiment. Lower values indicate better performance.*
+
+<img width="1486" height="610" alt="image" src="https://github.com/user-attachments/assets/a0260bab-7433-4081-bfae-445103461e9f" />
+
+
+*Figure 4. Model performance following environmental and temporal feature integration.*
+
+**Key takeaway:** Feature integration improved both change-based forecasting models, with the largest improvement observed in LSTM. However, adding features to absolute-elevation models increased test RMSE, demonstrating that additional predictors are most effective when combined with an appropriate prediction target.
+
+
 
 ### Multi-Well Evaluation
 
