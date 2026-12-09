@@ -328,31 +328,28 @@ Additional plots and exploratory results are available in the **Temporal Trends*
 
 ### Forecasting Pipeline
 
+
 ```mermaid
 flowchart TD
-    A["Groundwater History and Environmental Observations"]
-    B["Data Cleaning and Preprocessing"]
-    C["Temporal Feature Engineering"]
-    D["Historical Windows and Seven-Day Targets"]
-    E["Chronological Training, Validation, and Test Splits"]
-    F["Persistence Baseline"]
-    G["XGBoost"]
-    H["LSTM"]
-    I["Seven-Day Groundwater Forecast"]
-    J["RMSE, MAE, and Baseline Comparison"]
+    A["Groundwater and Environmental Data"]
+    B["Preprocessing and EDA"]
+    C["Chronological Data Splits"]
+    D["Phase 1: History-Only Models"]
+    E["Feature Engineering and Selection"]
+    F["Phase 2: Feature-Enhanced Models"]
+    G["Seven-Day Groundwater Forecasts"]
+    H["RMSE, MAE and Baseline Evaluation"]
 
-    A --> B
-    B --> C
+    A --> B --> C
     C --> D
-    D --> E
+    C --> E
+    D --> F
     E --> F
-    E --> G
-    E --> H
-    F --> I
-    G --> I
-    H --> I
-    I --> J
+    D --> G
+    F --> G
+    G --> H
 ```
+
 
 ### Two-Phase Model Development
 
@@ -676,7 +673,10 @@ To better understand the contribution of different predictors, we examined group
 - Engineered rolling statistics contributed 40.9%.
 - Environmental predictors collectively contributed 7.2%, including vegetation (3.1%), evapotranspiration (2.1%), and precipitation (2.0%).
 
-These findings highlight the strong predictive value of historical groundwater behavior while demonstrating that environmental variables provide complementary information. Feature integration further improved change-based forecasting performance, although feature importance does not establish causality.
+
+Historical groundwater measurements and engineered rolling statistics collectively accounted for 92.8% of grouped XGBoost feature importance, while environmental predictors accounted for the remaining 7.2%. Despite their smaller relative importance,
+integrating additional features improved change-based forecasting performance. These results highlight the complementary value of environmental information while emphasizing the dominant role of historical groundwater behavior. Feature importance does not establish causality.
+
 
 
 
