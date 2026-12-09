@@ -354,6 +354,27 @@ flowchart TD
     I --> J
 ```
 
+### Two-Phase Model Development
+
+Our forecasting approach evolved through two major experimental phases.
+
+#### Phase 1: History-Only Forecasting
+
+We initially used historical groundwater elevations as the sole model input to establish a controlled benchmark. We compared persistence, LSTM, and XGBoost models, investigating both absolute-elevation and change-based prediction targets.
+
+These experiments demonstrated that historical groundwater measurements provide a strong forecasting foundation, but more complex models do not necessarily outperform persistence.
+
+#### Phase 2: Environmental and Temporal Feature Integration
+
+Building on the history-only experiments, we investigated whether additional environmental information and engineered groundwater statistics could improve forecasting performance.
+
+Candidate variables included precipitation, temperature, evapotranspiration, vegetation indices, and geographic and site characteristics. Correlation analysis, lag analysis, and redundancy filtering guided the selection of additional predictors.
+
+The final integrated models combined historical groundwater measurements with selected environmental predictors and rolling groundwater statistics.
+
+This transition from history-only to multivariate forecasting produced our strongest experimental result: a test RMSE of **0.6342 m**, representing a **26.77% reduction relative to persistence** in the selected single-well experiment.
+
+
 ### Model Selection and Justification
 
 We selected three forecasting approaches to compare simple statistical assumptions, nonlinear regression, and sequence-based neural networks.
@@ -430,6 +451,22 @@ The feature-selection pipeline evaluated within-well Pearson correlations with t
 
 Feature selection was restricted to training-period data to reduce information leakage risks.
 
+
+### Environmental Feature Exploration
+
+Beyond historical groundwater measurements, we investigated environmental and geographic variables available in the GROW dataset, including:
+
+- **Meteorological conditions:** Precipitation and temperature.
+- **Evapotranspiration:** Potential and actual evapotranspiration.
+- **Vegetation conditions:** NDVI and leaf area index (LAI).
+- **Geographic and site characteristics:** Well identifiers and regional information.
+- **Land and soil characteristics:** Land use, soil texture, and groundwater withdrawal information.
+
+Correlation analysis, lag analysis, and redundancy filtering were used to screen candidate predictors. The final integrated feature set combined six engineered groundwater statistics with four environmental predictors representing precipitation, potential evapotranspiration, and vegetation conditions.
+
+Not all available or investigated variables were retained in the final forecasting models.
+
+
 ### Final Selected Features
 
 The shared feature-selection process identified ten predictors for subsequent feature-integration experiments.
@@ -452,6 +489,7 @@ For feature-enhanced XGBoost, selected features were appended to flattened histo
 For feature-enhanced LSTM, selected features were concatenated with the LSTM representation of the historical groundwater sequence before the dense layers.
 
 Although feature selection incorporated information across wells, the reported post-feature-integration model comparison was conducted on the selected single well.
+
 
 ### Training Configuration
 
@@ -621,6 +659,26 @@ The final experiments evaluated whether environmental variables and engineered g
 *Figure 4. Model performance following environmental and temporal feature integration.*
 
 **Key takeaway:** Feature integration improved both change-based forecasting models, with the largest improvement observed in LSTM. However, adding features to absolute-elevation models increased test RMSE, demonstrating that additional predictors are most effective when combined with an appropriate prediction target.
+
+
+
+### Feature Importance Analysis
+
+To better understand the contribution of different predictors, we examined grouped feature importance in the feature-enhanced, change-based XGBoost model.
+
+<img width="754" height="376" alt="image" src="https://github.com/user-attachments/assets/1165274b-d161-4dac-bb93-3ffd59d5245a" />
+
+*Figure 5. Relative feature importance grouped by input category for the change-based XGBoost model with integrated features.*
+
+**Key findings:**
+
+- Historical groundwater levels accounted for 51.9% of model feature importance.
+- Engineered rolling statistics contributed 40.9%.
+- Environmental predictors collectively contributed 7.2%, including vegetation (3.1%), evapotranspiration (2.1%), and precipitation (2.0%).
+
+These findings highlight the strong predictive value of historical groundwater behavior while demonstrating that environmental variables provide complementary information. Feature integration further improved change-based forecasting performance, although feature importance does not establish causality.
+
+
 
 
 
