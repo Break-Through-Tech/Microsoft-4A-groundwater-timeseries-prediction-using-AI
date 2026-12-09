@@ -268,33 +268,21 @@ Retrospective interpolation and environmental feature availability require addit
 
 ### Exploratory Data Analysis
 
+
+#### Figure 1: Groundwater Temporal Trends
 Our exploratory data analysis focused on understanding groundwater behavior, temporal dependencies, missingness, regional differences, and potential environmental predictors.
 
-#### Figure 1: Regional Dataset Coverage
+<img width="1118" height="444" alt="image" src="https://github.com/user-attachments/assets/7d8084eb-a21e-4e80-b5b3-2b4fbf54dabe" />
 
-```mermaid
-pie showData
-    title Wells represented in the regional datasets
-    "Netherlands - Monthly" : 105
-    "Slovenia - Daily" : 53
-```
+**Interpretation:** The 30-day rolling mean captures shorter-term fluctuations, while the 90-day rolling mean reveals longer-term trends. The increase in groundwater elevation during 2023 motivated further investigation of forecasting performance.
 
-**Interpretation:** Although the Netherlands subset contains more groundwater wells, its monthly sampling frequency does not directly support daily seven-day forecasting. The Slovenian subset provides the daily observations used in our forecasting experiments.
 
-These counts represent the regional source datasets rather than the number of wells used for model evaluation.
+#### Figure 2: Groundwater Variability
 
-#### Figure 2: Missing Observations in Selected Daily Variables
+<img width="1040" height="448" alt="image" src="https://github.com/user-attachments/assets/5af3c686-9134-483c-9cb1-baacd3c70c1b" />
 
-```mermaid
-pie showData
-    title Missing entries before interpolation in selected variables
-    "NDVI" : 1114
-    "Groundwater elevation" : 5
-```
+**Interpretation:** The 30-day rolling standard deviation reveals periods of increased groundwater variability, motivating the incorporation of rolling statistics as forecasting features.
 
-**Interpretation:** NDVI accounts for nearly all missing entries among these two variables. This highlights the importance of addressing environmental feature availability even when groundwater target measurements are nearly complete.
-
-The chart compares missing observations in these two variables only, rather than missingness across the entire dataset.
 
 ### Temporal Trends and Rolling Statistics
 
@@ -582,6 +570,13 @@ These results represent a selected single-well experiment and should not be inte
 | LSTM + Features | 0.5313 | 2.0744 | 1.3855 | −139.50% |
 | LSTM (Change) | 0.3166 | 0.8712 | 0.4148 | −0.59% |
 | **LSTM (Change) + Features** | **0.1527** | **0.6342** | **0.2730** | **+26.77%** |
+
+
+<img width="2012" height="1032" alt="image" src="https://github.com/user-attachments/assets/6672d50a-d97f-4391-a701-d8bcda74b154" />
+
+*Figure 3. Validation and test RMSE for the initial single-well forecasting experiments before feature integration. Lower values indicate better performance.*
+
+
 
 ### Best-Performing Model
 
